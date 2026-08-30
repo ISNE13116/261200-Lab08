@@ -9,7 +9,7 @@ public class StudentGrades {
             throw new IllegalArgumentException("Scores array cannot be empty.");
         }
 
-        int sum=0;
+        double sum=0;
 
         for (int score : scores){
             if (score < 0){
@@ -37,6 +37,10 @@ public class StudentGrades {
             System.out.println("Enter scores (comma-separated): ");
             String input = scanner.nextLine();
 
+            if (input.trim().isEmpty()) {
+                throw new IllegalArgumentException("Scores cannot be empty.");
+            }
+
             String[] scoreString = input.split(",");
             int[] scores = new int[scoreString.length];
 
@@ -50,12 +54,11 @@ public class StudentGrades {
 
         }
         catch (NumberFormatException e) {
-            System.out.println("Invalid input: Please enter a valid number for scores. For input string: \"abc\"");
+            System.out.println("Invalid input: Please enter a valid number for scores. For input string: " + e);
 
         }
         catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
-
         }
         catch (FailedSignificantlyException e) {
             System.out.println("Significant Failure: " + e.getMessage());
