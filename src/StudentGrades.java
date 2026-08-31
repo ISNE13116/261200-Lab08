@@ -37,8 +37,8 @@ public class StudentGrades {
             System.out.println("Enter scores (comma-separated): ");
             String input = scanner.nextLine();
 
-            if (input.trim().isEmpty()) {
-                throw new IllegalArgumentException("Scores cannot be empty.");
+            if (input.isEmpty()){
+                throw new IllegalArgumentException("Scores array cannot be empty.");
             }
 
             String[] scoreString = input.split(",");
@@ -54,7 +54,7 @@ public class StudentGrades {
 
         }
         catch (NumberFormatException e) {
-            System.out.println("Invalid input: Please enter a valid number for scores. For input string: " + e);
+            System.out.println("Invalid input: Please enter a valid number for scores. " + e.getMessage());
 
         }
         catch (IllegalArgumentException e) {
